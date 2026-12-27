@@ -1,0 +1,6 @@
+# The app is attached to a release, never committed here. Signing keys never go in Git.
+*.apk
+*.jks
+*.keystore
+keystore.properties
+.env
