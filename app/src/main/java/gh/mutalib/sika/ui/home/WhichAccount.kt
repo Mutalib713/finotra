@@ -58,8 +58,8 @@ internal fun WhichAccount(row: TransactionEntity, of: SenderAccounts, onPick: (I
         when {
             row.lineBy == LineBy.HIM -> "You chose this one."
             !guessed -> "Finotra matched its balance to this account."
-            row.balanceAfter == null -> "This text doesn’t say which SIM it came to, and shows no balance."
-            else -> "This text doesn’t say which SIM it came to, and its balance fits neither account for sure."
+            row.balanceAfter == null -> "This SMS doesn’t say which SIM it came to, and shows no balance."
+            else -> "This SMS doesn’t say which SIM it came to, and its balance fits neither account for sure."
         } + if (guessed) " Pick the right one if you know it." else "",
         style = MaterialTheme.typography.bodySmall,
         color = TextMuted,

@@ -301,7 +301,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                     throw e
                 } catch (e: Exception) {
                     // The file itself is in and saved. The next opening does this again.
-                    Log.e(TAG, "restore: reading the texts afterwards failed", e)
+                    Log.e(TAG, "restore: reading the SMS afterwards failed", e)
                 }
             }
             _busy.value = false

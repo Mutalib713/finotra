@@ -94,9 +94,9 @@ internal fun ChartCard(
                                 BucketUnit.WEEK -> "Week by week"
                                 BucketUnit.MONTH -> "Month by month"
                             }
-                            ChartKind.IN_OUT -> "In and out"
+                            ChartKind.IN_OUT -> "Received and spent"
                             ChartKind.BALANCE -> "Balance"
-                            ChartKind.RING -> "Where it went"
+                            ChartKind.RING -> "How you spent your money"
                         },
                         style = MaterialTheme.typography.titleMedium,
                         color = TextPrimary,
@@ -203,11 +203,11 @@ private fun BarReadout(bar: BucketSpend, period: Period) {
     Row(verticalAlignment = Alignment.Bottom) {
         Text(bar.amount.asCedis(), style = MaterialTheme.typography.headlineSmall, color = TextPrimary)
         Spacer(Modifier.width(6.dp))
-        Text("out", style = MaterialTheme.typography.bodyMedium, color = TextMuted,
+        Text("spent", style = MaterialTheme.typography.bodyMedium, color = TextMuted,
             modifier = Modifier.padding(bottom = 3.dp))
     }
     Text(
-        "${bar.moneyIn.asCedis()} in",
+        "${bar.moneyIn.asCedis()} received",
         style = MaterialTheme.typography.bodyMedium,
         color = TextMuted,
     )

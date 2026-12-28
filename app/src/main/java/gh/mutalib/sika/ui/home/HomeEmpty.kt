@@ -43,12 +43,12 @@ internal fun EmptyMonth(state: HomeState) {
         val last = state.lastEver
         Text(
             if (last == null) {
-                "Anything new lands here the moment the text arrives."
+                "Anything new lands here the moment the SMS arrives."
             } else {
                 "Your last transaction was " + last.amount.asCedis() +
                     (if (last.direction == Direction.IN) " from " else " to ") + RowFacts.who(last) + " on " +
                     DAY_MONTH.format(Instant.ofEpochMilli(last.occurredAt).atZone(ACCRA)) +
-                    ". Anything new lands here the moment the text arrives."
+                    ". Anything new lands here the moment the SMS arrives."
             },
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
@@ -85,7 +85,7 @@ internal fun NothingEverRead() {
         Spacer(Modifier.height(10.dp))
         Text(
             "Finotra looked through the inbox and found nothing from the senders it reads, like " +
-                "MTN MoMo, Telecel Cash, GCB and CalBank. Older texts may have been deleted: " +
+                "MTN MoMo, Telecel Cash, GCB and CalBank. Older SMS may have been deleted: " +
                 "Finotra can only read what is still in the inbox.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,

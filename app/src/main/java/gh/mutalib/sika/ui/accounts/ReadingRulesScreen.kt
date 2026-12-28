@@ -67,7 +67,7 @@ fun ReadingRulesScreen(
                 Spacer(Modifier.height(10.dp))
                 Text(
                     if (rules.isEmpty()) {
-                        "None yet. When Finotra misreads a text from a sender you added, open the transaction and " +
+                        "None yet. When Finotra misreads an SMS from a sender you added, open the transaction and " +
                             "tap \"Fix this reading\". The wording it learns is listed here."
                     } else {
                         "How Finotra reads a wording you corrected. Each rule is used for its own sender only."
@@ -82,7 +82,7 @@ fun ReadingRulesScreen(
                 Spacer(Modifier.height(11.dp))
             }
             if (rules.isNotEmpty()) {
-                item { Footnote("Switching a rule off reads that sender's texts again without it. Labels and notes stay.") }
+                item { Footnote("Switching a rule off reads that sender's SMS again without it. Labels and notes stay.") }
             }
         }
     }
@@ -92,11 +92,11 @@ fun ReadingRulesScreen(
         AskDialog(
             title = "Delete this rule?",
             text = when (line.texts) {
-                0 -> "It isn't reading any texts now, so no transactions change."
+                0 -> "It isn't reading any SMS now, so no transactions change."
                 1 -> "The 1 transaction it read stays in your ledger, with its label and note. Finotra reads " +
-                    "the text again by itself, so the figures may change back."
+                    "the SMS again by itself, so the figures may change back."
                 else -> "The ${line.texts} transactions it read stay in your ledger, with their labels and " +
-                    "notes. Finotra reads the texts again by itself, so the figures may change back."
+                    "notes. Finotra reads the SMS again by itself, so the figures may change back."
             } + " To get the rule back you'd have to fix a reading again.",
             confirm = "Delete",
             danger = true,
@@ -135,11 +135,7 @@ private fun RuleCard(line: ReadingRules.Line, busy: Boolean, onEnabled: (Boolean
             Spacer(Modifier.height(5.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    when {
-                        !rule.enabled -> "Off, so not used"
-                        line.texts == 1 -> "Reads 1 of your texts"
-                        else -> "Reads ${line.texts} of your texts"
-                    },
+                    if (rule.enabled) "Reads ${line.texts} of your SMS" else "Off, so not used",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                     modifier = Modifier.weight(1f),

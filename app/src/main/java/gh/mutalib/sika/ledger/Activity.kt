@@ -189,7 +189,7 @@ object RowFacts {
         row.reconciled == Reconciled.OK || row.readCheck == ReadCheck.AMOUNT_AND_DIRECTION ->
             "Amount checked against your balance"
         row.lineBy == LineBy.GUESS -> "Not checked: Finotra isn't sure which account it is on"
-        row.balanceAfter == null -> "Not checked: this text has no balance"
+        row.balanceAfter == null -> "Not checked: this SMS has no balance"
         else -> "Not checked yet: nothing before it to compare with"
     }
 

@@ -268,7 +268,7 @@ object ReportCsv {
     )
 
     /** PLAN C1: one line per source of money, then both together. */
-    val POCKET_HEADER = listOf("Source", "Money in", "Money out", "Left at the end", "Entries", "How it was recorded")
+    val POCKET_HEADER = listOf("Source", "Money in", "Money out", "Balance at the end", "Entries", "How it was recorded")
 
     /** PLAN C1: the physical-cash block. */
     val CASH_HEADER = listOf("Physical cash date", "Time", "Direction", "Amount", "Category", "Note", "Recorded")

@@ -256,7 +256,7 @@ internal fun DataSection(
         DoorRow(
             R.drawable.ic_message, "Reading rules",
             when (readingRules) {
-                0 -> "How to read a sender's texts, once you fix one"
+                0 -> "How to read a sender's SMS, once you fix one"
                 1 -> "1 wording you taught Finotra to read"
                 else -> "$readingRules wordings you taught Finotra to read"
             },

@@ -152,7 +152,7 @@ class FindFlowTest {
         assertEquals("Pick what kind of account it is", FindFlow.manualProblem(null, "", "", null))
         assertEquals("Give it a name", FindFlow.manualProblem(Kind.BANK, " ", "", sender))
         assertEquals("Type 3 or 4 digits, or none", FindFlow.manualProblem(Kind.BANK, "Savings", "12", sender))
-        assertEquals("Pick who sends its texts", FindFlow.manualProblem(Kind.BANK, "Savings", "", null))
+        assertEquals("Pick who sends its SMS", FindFlow.manualProblem(Kind.BANK, "Savings", "", null))
         assertNull(FindFlow.manualProblem(Kind.BANK, "Savings", "1234", sender))
     }
 
@@ -169,11 +169,11 @@ class FindFlowTest {
     @Test
     fun countsReadAsPlainWords() {
         fun f(possible: Int, total: Int) = scan().found.first().copy(possible = possible, total = total)
-        assertEquals("12 of 40 texts look like money", FindFlow.counts(f(12, 40)))
-        assertEquals("1 of 9 texts looks like money", FindFlow.counts(f(1, 9)))
-        assertEquals("4 texts, all look like money", FindFlow.counts(f(4, 4)))
-        assertEquals("1 text, looks like money", FindFlow.counts(f(1, 1)))
-        assertEquals("3 texts, none look like money", FindFlow.counts(f(0, 3)))
+        assertEquals("12 of 40 SMS look like money", FindFlow.counts(f(12, 40)))
+        assertEquals("1 of 9 SMS looks like money", FindFlow.counts(f(1, 9)))
+        assertEquals("4 SMS, all look like money", FindFlow.counts(f(4, 4)))
+        assertEquals("1 SMS, looks like money", FindFlow.counts(f(1, 1)))
+        assertEquals("3 SMS, none look like money", FindFlow.counts(f(0, 3)))
     }
 
     // ---- his names, everywhere an account is named ---------------------------------------------

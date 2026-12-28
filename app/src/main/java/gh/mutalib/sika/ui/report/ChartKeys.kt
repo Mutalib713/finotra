@@ -73,16 +73,16 @@ internal fun BarKey(s: PeriodSummary) {
     }
 }
 
-/** Out is the pinned accent, in is the muted grey — Mutalib's pick, 2026-12-06 (R4). */
+/** Spent is the pinned accent, received is the muted grey — Mutalib's pick, 2026-12-06 (R4). */
 @Composable
 internal fun InOutKey() {
     Spacer(Modifier.height(9.dp))
     Row(verticalAlignment = Alignment.CenterVertically) {
         LegendDot(Accent)
-        Text("Out", style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        Text("Spent", style = MaterialTheme.typography.bodySmall, color = TextMuted)
         Spacer(Modifier.width(14.dp))
         LegendDot(TextMuted)
-        Text("In", style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        Text("Received", style = MaterialTheme.typography.bodySmall, color = TextMuted)
     }
 }
 
@@ -146,7 +146,7 @@ internal fun ChartToggle(chart: ChartKind, onChart: (ChartKind) -> Unit) {
                     painterResource(icon),
                     contentDescription = when (kind) {
                         ChartKind.BARS -> "Show spending bars"
-                        ChartKind.IN_OUT -> "Show money in against money out"
+                        ChartKind.IN_OUT -> "Show received and spent"
                         ChartKind.BALANCE -> "Show the balance over time"
                         ChartKind.RING -> "Show the ring"
                     },

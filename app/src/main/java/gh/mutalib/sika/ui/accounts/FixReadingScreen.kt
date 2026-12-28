@@ -99,7 +99,7 @@ fun FixReadingScreen(
 
 @Composable
 private fun OriginalText(row: TransactionEntity) {
-    SectionLabel("THE TEXT")
+    SectionLabel("THE SMS")
     SettingsCard {
         Column(Modifier.fillMaxWidth().padding(vertical = 13.dp)) {
             Text(row.rawBody.trim(), style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
@@ -118,7 +118,7 @@ private fun Form(row: TransactionEntity, form: FixForm, state: FixState, vm: Fix
     OriginalText(row)
     SectionLabel("WHAT FINOTRA READ")
     Text(
-        "Change anything that doesn't match the text.",
+        "Change anything that doesn't match the SMS.",
         style = MaterialTheme.typography.bodySmall,
         color = TextMuted,
         modifier = Modifier.padding(start = 4.dp),
@@ -149,8 +149,8 @@ private fun Form(row: TransactionEntity, form: FixForm, state: FixState, vm: Fix
     Spacer(Modifier.height(14.dp))
     Text(if (form.direction == Direction.IN) "FROM" else "TO", style = LabelStyle, color = TextMuted)
     Spacer(Modifier.height(7.dp))
-    NameField(form.who, "The name in the text") { vm.edit(form.copy(who = it)) }
-    Footnote("Leave a box empty if the text doesn't say.")
+    NameField(form.who, "The name in the SMS") { vm.edit(form.copy(who = it)) }
+    Footnote("Leave a box empty if the SMS doesn't say.")
     state.problem?.let {
         Spacer(Modifier.height(12.dp))
         Text(it, style = MaterialTheme.typography.bodyMedium, color = Warn)
@@ -168,7 +168,7 @@ private fun Form(row: TransactionEntity, form: FixForm, state: FixState, vm: Fix
         },
         onClick = vm::check,
     )
-    Footnote("Nothing is saved yet. Finotra first tries this on the sender's other texts and shows you.")
+    Footnote("Nothing is saved yet. Finotra first tries this on the sender's other SMS and shows you.")
 }
 
 @Composable
@@ -182,7 +182,7 @@ private fun Done(state: FixState, onClose: () -> Unit) {
             0 -> "No transactions needed changing."
             1 -> "1 transaction was read again. Its label and note are untouched."
             else -> "$n transactions were read again. Their labels and notes are untouched."
-        } + " New texts in this wording are read your way.",
+        } + " New SMS in this wording are read your way.",
         style = MaterialTheme.typography.bodyMedium,
         color = TextMuted,
     )

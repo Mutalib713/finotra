@@ -67,7 +67,7 @@ fun PastReportsScreen(
                 Text(
                     when {
                         reports == null -> "Adding them up…"
-                        reports.isEmpty -> "Nothing yet. A report appears here once Finotra has read a money text."
+                        reports.isEmpty -> "Nothing yet. A report appears here once Finotra has read a money SMS."
                         else -> "Every year, semester and month with a transaction in it. Tap one to " +
                             "open its report."
                     },

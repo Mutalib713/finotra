@@ -90,7 +90,7 @@ fun LoadingState(
                 Spacer(Modifier.height(2.dp))
             }
             Text(
-                "Reading your money texts…",
+                "Reading your money SMS…",
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
             )

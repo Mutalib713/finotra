@@ -95,7 +95,7 @@ internal fun StateLine(state: SettingsState, smsGranted: Boolean) {
     }
     val head = when {
         bad -> "SMS access is off"
-        state.transactions == 0 -> "No money texts found yet"
+        state.transactions == 0 -> "No money SMS found yet"
         state.allBalancing -> "Reading your messages"
         else -> count(state.gaps, "transaction") + " " +
             agree(state.gaps, "does", "do") + " not add up"
@@ -129,8 +129,8 @@ internal fun StateLine(state: SettingsState, smsGranted: Boolean) {
 @Composable
 internal fun NewestLine(lastRead: LastRead.Snapshot) {
     val now = java.time.ZonedDateTime.now(ACCRA)
-    val text = lastRead.newestAt?.let { "Newest money text: " + LastRead.describe(it, now, ACCRA) }
-        ?: "No money text seen on this phone yet"
+    val text = lastRead.newestAt?.let { "Newest money SMS: " + LastRead.describe(it, now, ACCRA) }
+        ?: "No money SMS seen on this phone yet"
     Text(
         text,
         style = MaterialTheme.typography.bodySmall,

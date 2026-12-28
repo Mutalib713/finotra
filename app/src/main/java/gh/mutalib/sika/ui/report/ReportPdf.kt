@@ -169,7 +169,7 @@ object ReportPdf {
 
     private fun categories(cv: Canvas, c: ReportPdfContent, top: Float): Float {
         if (c.categories.isEmpty()) return top
-        var y = heading(cv, "Where it went", top) + 4f
+        var y = heading(cv, "How you spent your money", top) + 4f
         val name = paint(9.5f, INK)
         val amount = paint(9.5f, INK, bold = true)
         val trackX = M + 170f

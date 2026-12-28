@@ -166,12 +166,12 @@ object FindAccounts {
      */
     fun statusOf(address: String, total: Int, possible: Int, withBalance: Int): Pair<Status, String> = when {
         Wallet.forSender(address) != null -> Status.READY to "Finotra has its own reader for this sender."
-        possible < MIN_POSSIBLE -> Status.IDENTIFY to "Only $possible text${if (possible == 1) "" else "s"} looked like money — too few to tell."
+        possible < MIN_POSSIBLE -> Status.IDENTIFY to "Only $possible SMS looked like money — too few to tell."
         address.trim().all { it.isDigit() || it == '+' } -> Status.IDENTIFY to "A number, not a name: Finotra can't tell who this is."
         keyOf(address).replace(Regex("""[^a-z]"""), "") in GENERIC -> Status.IDENTIFY to "The name could be anyone."
-        possible * 4 < total -> Status.IDENTIFY to "Most of its texts are not money ($possible of $total looked like money)."
-        withBalance == 0 -> Status.IDENTIFY to "Its texts never show a balance, like a shop's receipts. If another account pays there, reading both would count the money twice."
-        else -> Status.AUTO_READ to "$possible of its $total texts look like money. Finotra can read them automatically."
+        possible * 4 < total -> Status.IDENTIFY to "Most of its SMS are not money ($possible of $total looked like money)."
+        withBalance == 0 -> Status.IDENTIFY to "Its SMS never show a balance, like a shop's receipts. If another account pays there, reading both would count the money twice."
+        else -> Status.AUTO_READ to "$possible of its $total SMS look like money. Finotra can read them automatically."
     }
 
     /**

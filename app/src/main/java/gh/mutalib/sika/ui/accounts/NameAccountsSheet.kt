@@ -50,7 +50,7 @@ internal fun NameAccountsSheet(of: SenderAccounts, onSave: (Map<Int, String>) ->
         Text("Name your accounts", style = MaterialTheme.typography.headlineSmall, color = TextPrimary)
         Spacer(Modifier.height(3.dp))
         Text(
-            (if (of.accounts.size == 2) "Both" else "All") + " text you as ${of.address}.",
+            (if (of.accounts.size == 2) "Both" else "All") + " send you SMS as ${of.address}.",
             style = MaterialTheme.typography.bodyMedium, color = TextMuted,
         )
         Spacer(Modifier.height(16.dp))

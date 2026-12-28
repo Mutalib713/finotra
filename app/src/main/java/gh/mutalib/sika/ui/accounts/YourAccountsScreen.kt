@@ -75,7 +75,7 @@ fun YourAccountsScreen(
                 SubScreenHeader("Your accounts", onBack)
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    "Finotra reads texts from these senders and no others.",
+                    "Finotra reads SMS from these senders and no others.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
                 )
@@ -141,7 +141,7 @@ fun YourAccountsScreen(
                     Spacer(Modifier.height(4.dp))
                     QuietButton("Stop reading it") { onReading(sender, false, null); open = null }
                     Text(
-                        "New texts from it will be ignored." + when (line.transactions) {
+                        "New SMS from it will be ignored." + when (line.transactions) {
                             0 -> ""
                             1 -> " 1 transaction already in your ledger will stay, and still counts."
                             else -> " ${line.transactions} transactions already in your ledger will stay, and still count."

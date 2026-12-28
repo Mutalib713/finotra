@@ -162,7 +162,7 @@ internal fun StatPair(month: PeriodSummary, state: HomeState) {
         // the figure is never passed off as the whole; with none known it says "Not available".
         val left = state.leftNow
         Stat(
-            "LEFT NOW",
+            "BALANCE",
             left.total?.asCedis() ?: "Not available",
             if (left.total != null) TextPrimary else TextMuted,
             Modifier.weight(1f),

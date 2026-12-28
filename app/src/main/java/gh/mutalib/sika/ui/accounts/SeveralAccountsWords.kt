@@ -34,9 +34,9 @@ internal data class SeveralAccountsWords(val title: String, val why: String, val
             return SeveralAccountsWords(
                 title = "Do you have two ${if (since != null) sims ?: accounts else accounts}?",
                 why = if (since != null) {
-                    "Since ${day(since, today)}, your ${of.sender} texts have come in on a different SIM. If you only changed your SIM, tap “$JUST_ONE”."
+                    "Since ${day(since, today)}, your ${of.sender} SMS have come in on a different SIM. If you only changed your SIM, tap “$JUST_ONE”."
                 } else {
-                    "The balance in your ${of.sender} texts keeps jumping between two amounts. If you have only one account, tap “$JUST_ONE”."
+                    "The balance in your ${of.sender} SMS keeps jumping between two amounts. If you have only one account, tap “$JUST_ONE”."
                 },
                 one = JUST_ONE, several = "Yes, two",
             )

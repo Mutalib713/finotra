@@ -191,13 +191,13 @@ internal fun Headline(s: PeriodSummary) {
     Spacer(Modifier.height(14.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         StatBox("RECEIVED", s.moneyIn.asCedis(), Accent, Modifier.weight(1f))
-        // ⚠ "LEFT NOW" only while the period is still running. On a finished month it is the
+        // ⚠ "BALANCE NOW" only while the period is still running. On a finished month it is the
         // balance the texts stated at the end of it, and calling that "now" was false (2026-12-06).
         val running = s.period.contains(java.time.LocalDate.now(ACCRA))
         // PLAN W2-6: the chosen account's balance — every account's on All — by Home's rule.
         val left = s.left ?: LeftNow(null, emptyList())
         StatBox(
-            if (running) "LEFT NOW" else "LEFT AT END",
+            if (running) "BALANCE NOW" else "BALANCE AT END",
             left.total?.asCedis() ?: "Not available",
             if (left.total != null) TextPrimary else TextMuted,
             Modifier.weight(1f),

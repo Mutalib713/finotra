@@ -190,15 +190,15 @@ class SeveralAccountsTest {
         }
         val other = ask(Wallet.TELECEL, "TELECEL", LineEntity("TELECEL", 1, state = LineState.MAYBE, sims = setOf(2)), LocalDate.of(2026, 1, 9))
         assertEquals("Do you have two Telecel SIMs?", other.title)
-        assertEquals("Since 9 January, your Telecel Cash texts have come in on a different SIM. If you only changed your SIM, tap “No, just one”.", other.why)
+        assertEquals("Since 9 January, your Telecel Cash SMS have come in on a different SIM. If you only changed your SIM, tap “No, just one”.", other.why)
         assertEquals("No, just one" to "Yes, two", other.one to other.several)
         val lastYear = ask(Wallet.MTN, "MTN", LineEntity("MTN", 1, state = LineState.MAYBE, sims = setOf(2)), LocalDate.of(2025, 3, 2))
-        assertTrue(lastYear.why.startsWith("Since 2 March 2025, your MTN MoMo texts"))
+        assertTrue(lastYear.why.startsWith("Since 2 March 2025, your MTN MoMo SMS"))
         val bank = ask(Wallet.CALBANK, "CALBANK:", LineEntity("CALBANK:", 1, state = LineState.MAYBE, sims = setOf(2)), LocalDate.of(2026, 1, 9))
         assertEquals("a bank has accounts, not SIMs", "Do you have two CalBank accounts?", bank.title)
         val jumps = ask(Wallet.MTN, "MTN", LineEntity("MTN", 1, state = LineState.MAYBE, sims = setOf(1)), LocalDate.of(2026, 1, 9))
         assertEquals("one SIM can't be asked about as two", "Do you have two MTN MoMo accounts?", jumps.title)
-        assertTrue(jumps.why.startsWith("The balance in your MTN MoMo texts keeps jumping"))
+        assertTrue(jumps.why.startsWith("The balance in your MTN MoMo SMS keeps jumping"))
         val found = ask(Wallet.MTN, "MTN", LineEntity("MTN", 1, state = LineState.NEW, sims = setOf(2)), LocalDate.of(2026, 1, 9))
         assertEquals("You have two MTN SIMs" to "Name them", found.title to found.several)
     }

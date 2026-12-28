@@ -267,7 +267,7 @@ class FindViewModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "your accounts: reading failed", e)
-                gh.mutalib.sika.ui.settings.Toast("$name is switched on, but its texts couldn't be read now. Finotra tries again next time it opens.", bad = true)
+                gh.mutalib.sika.ui.settings.Toast("$name is switched on, but its SMS couldn't be read now. Finotra tries again next time it opens.", bad = true)
             }
         }
     }

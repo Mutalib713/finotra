@@ -133,7 +133,7 @@ fun ReviewQueueScreen(
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Texts from your accounts that Finotra decided were not payments: codes, adverts and failed " +
+                    "SMS from your accounts that Finotra decided were not payments: codes, adverts and failed " +
                         "payments. If a payment is missing from your figures, look here.",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
@@ -156,7 +156,7 @@ fun ReviewQueueScreen(
                 }
                 setAside.isEmpty() -> item {
                     Text(
-                        "None. Every text from your accounts was either read or is in the list above.",
+                        "None. Every SMS from your accounts was either read or is in the list above.",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
@@ -175,7 +175,7 @@ fun ReviewQueueScreen(
                     }
                     item {
                         Footnote(
-                            "Read from your messages each time, not saved by Finotra, so a text " +
+                            "Read from your messages each time, not saved by Finotra, so an SMS " +
                                 "you delete from your messages leaves this list too.",
                         )
                     }

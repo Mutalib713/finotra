@@ -23,8 +23,8 @@ android {
         targetSdk = 36
         // ⚠ Keep this in step with the git tag. Settings prints `versionName` at the bottom of
         // the screen, so a v1.0.0 tag on an APK that says 0.1 is a lie the person can see.
-        versionCode = 9
-        versionName = "2.3.1"
+        versionCode = 10
+        versionName = "2.3.2"
 
         // Room's DAOs talk to real SQLite, so they are tested on the real device rather
         // than against a mock. `./gradlew connectedDebugAndroidTest` runs these.

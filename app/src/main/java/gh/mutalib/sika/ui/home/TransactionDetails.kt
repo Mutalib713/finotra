@@ -79,7 +79,7 @@ internal fun Details(
     Spacer(Modifier.height(14.dp))
     // Where Sika worked a text out by itself, a missing piece may be there and unrecognised, so it
     // can't say "not in the text" (seen on the emulator: a balance written "Avail 43.65").
-    val missing = if (row.wallet == gh.mutalib.sika.parser.Wallet.OTHER) "Not found" else "Not in the text"
+    val missing = if (row.wallet == gh.mutalib.sika.parser.Wallet.OTHER) "Not found" else "Not in the SMS"
     // PLAN W2-6: the account as the switcher names it — "GCB Bank ending 1234".
     if (several != null) WhichAccount(row, several, onAccount)
     else Detail("Account", gh.mutalib.sika.ledger.Accounts.label(gh.mutalib.sika.ledger.AccountChoice.of(row)))

@@ -110,7 +110,7 @@ internal fun SikaApp(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "opening: reading the texts failed", e)
+            Log.e(TAG, "opening: reading the SMS failed", e)
         }
         gate = Gate.READY
     }

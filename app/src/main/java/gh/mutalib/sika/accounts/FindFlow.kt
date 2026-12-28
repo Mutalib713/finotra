@@ -82,14 +82,14 @@ object FindFlow {
     fun toAdd(report: Report, ticks: Map<String, Boolean>): List<Found> =
         chosen(report, ticks).filter { it.status != Status.READY }
 
-    /** "12 texts look like money, of 40". Never claimed as all valid: the reader may set some aside. */
+    /** "12 of 40 SMS look like money". Never claimed as all valid: the reader may set some aside. */
     fun counts(found: Found): String {
-        val texts = if (found.total == 1) "1 text" else "${found.total} texts"
+        val sms = "${found.total} SMS"
         return when (found.possible) {
-            0 -> "$texts, none look like money"
-            found.total -> if (found.total == 1) "1 text, looks like money" else "$texts, all look like money"
-            1 -> "1 of $texts looks like money"
-            else -> "${found.possible} of $texts look like money"
+            0 -> "$sms, none look like money"
+            found.total -> if (found.total == 1) "$sms, looks like money" else "$sms, all look like money"
+            1 -> "1 of $sms looks like money"
+            else -> "${found.possible} of $sms look like money"
         }
     }
 
@@ -106,7 +106,7 @@ object FindFlow {
 
     /** What that name means for him, in one line under it (he asked for these, 2026-12-23). */
     fun note(status: Status): String = when (status) {
-        Status.READY -> "Finotra already knows how these write their texts."
+        Status.READY -> "Finotra already knows how these write their SMS."
         Status.AUTO_READ -> "New to Finotra. It works these out by itself and marks each one Guessed until the balance agrees."
         Status.IDENTIFY -> "Finotra isn’t sure what these are. Tell it, and it will read them too."
     }
@@ -149,7 +149,7 @@ object FindFlow {
         kind == null -> "Pick what kind of account it is"
         name.isBlank() -> "Give it a name"
         digits.isNotEmpty() && digits.length < 3 -> "Type 3 or 4 digits, or none"
-        sender == null -> "Pick who sends its texts"
+        sender == null -> "Pick who sends its SMS"
         else -> null
     }
 

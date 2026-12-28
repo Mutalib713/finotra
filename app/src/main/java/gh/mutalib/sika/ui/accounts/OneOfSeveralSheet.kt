@@ -42,11 +42,11 @@ internal fun OneOfSeveralSheet(
         if (of.accounts.size == 2) QuietButton("It’s one account", onOne)
         Text(
             when {
-                !reading && account.tied -> "New texts from ${of.address} are ignored."
-                !reading -> "Its new texts are ignored. What is already in your ledger stays, and still counts."
+                !reading && account.tied -> "New SMS from ${of.address} are ignored."
+                !reading -> "Its new SMS are ignored. What is already in your ledger stays, and still counts."
                 account.tied -> "They come in on the same SIM, so Finotra can only stop reading ${together(of)}. " +
                     "What is already in your ledger stays, and still counts."
-                else -> "If you stop, new texts on this SIM are ignored. What is already in your ledger stays, and still counts."
+                else -> "If you stop, new SMS on this SIM are ignored. What is already in your ledger stays, and still counts."
             },
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,

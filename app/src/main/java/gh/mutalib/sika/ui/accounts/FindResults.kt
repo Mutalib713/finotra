@@ -60,8 +60,8 @@ internal fun LazyListScope.scanning(progress: AccountScan.Progress, animated: Bo
         Spacer(Modifier.height(30.dp))
         SettingsCard {
             listOf(
-                "Checking who sends texts" to null,
-                "Finding money texts" to (progress as? AccountScan.Progress.Texts)?.let { "Sender ${it.done} of ${it.of}" },
+                "Checking who sends SMS" to null,
+                "Finding money SMS" to (progress as? AccountScan.Progress.Texts)?.let { "Sender ${it.done} of ${it.of}" },
                 "Sorting what it found" to null,
             ).forEachIndexed { i, (title, sub) ->
                 if (i > 0) RowDivider()
@@ -119,7 +119,7 @@ internal fun LazyListScope.results(
         val n = FindFlow.shown(report).size
         Text(
             (if (rescan) "$n new since your last scan. " else "") +
-                "Tick the ones Finotra should read. The counts are texts that look like money, not " +
+                "Tick the ones Finotra should read. The counts are SMS that look like money, not " +
                 "confirmed payments.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
@@ -134,7 +134,7 @@ internal fun LazyListScope.results(
     item {
         val adding = FindFlow.toAdd(report, state.ticks).size
         Footnote(
-            "Unticking a sender stops its new texts being read. Transactions already in your ledger stay.",
+            "Unticking a sender stops its new SMS being read. Transactions already in your ledger stay.",
         )
         Spacer(Modifier.height(18.dp))
         PrimaryButton(if (adding == 0) "Done" else "Add selected accounts", onClick = onSave)
@@ -251,10 +251,10 @@ internal fun LazyListScope.done(done: FindFlow.Done, onDone: () -> Unit) {
         Spacer(Modifier.height(6.dp))
         Text(
             when {
-                done.readLater -> "Your choices are saved, but the texts couldn't be read just now. Finotra tries again " +
+                done.readLater -> "Your choices are saved, but the SMS couldn't be read just now. Finotra tries again " +
                     "the next time it opens."
                 done.added.isEmpty() -> "You can switch a sender on later, in Settings under Your accounts."
-                else -> "New texts are read as they arrive. Readings Finotra isn't sure of are marked Guessed: tap one to check it."
+                else -> "New SMS are read as they arrive. Readings Finotra isn't sure of are marked Guessed: tap one to check it."
             },
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
@@ -272,7 +272,7 @@ internal fun LazyListScope.done(done: FindFlow.Done, onDone: () -> Unit) {
                                 "Not read yet"
                             } else {
                                 (if (a.transactions == 1) "1 transaction" else "${a.transactions} transactions") + " in your ledger" +
-                                    if (a.unread > 0) " · ${a.unread} text${if (a.unread == 1) "" else "s"} Finotra couldn't read" else ""
+                                    if (a.unread > 0) " · ${a.unread} SMS Finotra couldn't read" else ""
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted,

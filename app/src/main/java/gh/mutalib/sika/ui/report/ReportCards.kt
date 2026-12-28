@@ -101,11 +101,12 @@ internal fun PocketsCard(s: PeriodSummary) {
                 name = p.pocket.title,
                 typed = p.pocket.typed,
                 moneyOut = p.moneyOut,
-                detail = "In ${p.moneyIn.asCedis()} · " + when {
-                    p.pocket.typed && left != null -> "cash left $left"
-                    p.pocket.typed -> "cash left not set"
-                    left != null -> (if (running) "left now " else "balance at end ") + left
-                    else -> "no balance stated"
+                // Two lines on purpose: on one, the second amount broke off from its "GHS".
+                detail = "Received ${p.moneyIn.asCedis()}\n" + when {
+                    p.pocket.typed && left != null -> "Cash left $left"
+                    p.pocket.typed -> "Cash left not set"
+                    left != null -> (if (running) "Balance now " else "Balance at end ") + left
+                    else -> "No balance stated"
                 },
             )
             HorizontalDivider(color = Border)
@@ -114,7 +115,7 @@ internal fun PocketsCard(s: PeriodSummary) {
             name = if (s.pockets.size > 2) "All together" else if (s.pockets.size == 2) "Both together" else "Counted",
             typed = false,
             moneyOut = s.moneyOut,
-            detail = "In ${s.moneyIn.asCedis()}",
+            detail = "Received ${s.moneyIn.asCedis()}",
         )
         // PLAN W2-5: money he moved between his own wallets, in neither total above.
         if (s.hasMoves) {
@@ -145,7 +146,7 @@ internal fun PocketsCard(s: PeriodSummary) {
                 name = "Lent and borrowed",
                 typed = false,
                 moneyOut = s.debts.moneyOut,
-                detail = "In ${s.debts.moneyIn.asCedis()} · not spending, not money in",
+                detail = "Received ${s.debts.moneyIn.asCedis()}\nNot spending, not money in",
             )
         }
     }

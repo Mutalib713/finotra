@@ -61,7 +61,7 @@ fun SmsAccessScreen(
             ) {
                 IconTile(R.drawable.ic_message, size = 84.dp, glyph = 36.dp)
                 Spacer(Modifier.height(18.dp))
-                Headline("Finotra can’t see your texts")
+                Headline("Finotra can’t see your SMS")
                 Sub("SMS access is off, so new payments are not being written down. What is already here is safe.")
                 if (refused) {
                     Sub("If Android doesn’t ask again, turn it on in its settings, under Permissions.")

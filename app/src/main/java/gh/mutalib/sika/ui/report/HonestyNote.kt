@@ -39,7 +39,7 @@ internal fun NothingLabelledYet(s: PeriodSummary) {
             .padding(16.dp),
     ) {
         Text(
-            "This report can't tell you where it went yet.",
+            "This report can't show how you spent your money yet.",
             style = MaterialTheme.typography.titleMedium,
             color = TextPrimary,
         )
@@ -86,7 +86,7 @@ internal fun HonestyNote(s: PeriodSummary, mode: PeriodMode) {
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Label it and this report can say where it went.",
+            "Label it and this report can show how you spent it.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
         )

@@ -206,7 +206,7 @@ internal object TelecelParser {
     private val NOT_MONEY = listOf(
         Regex("""^\s*(?:Transaction failed|Failed\.)""", IGNORE) to "Transaction failed — no money moved.",
         Regex("""^\s*Transaction ID\s*:\s*\d+\s+confirmed from""", IGNORE) to
-            "Airtime arriving: the purchase text with the same id is the money.",
+            "Airtime arriving: the purchase SMS with the same id is the money.",
         Regex("""${ID}Your Telecel Cash wallet balance is""", IGNORE) to "A balance check — no money moved.",
     )
 

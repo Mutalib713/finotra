@@ -156,8 +156,8 @@ private fun NothingFound(state: FindState, onScanAgain: () -> Unit, onNext: () -
             },
         )
         Sub(
-            (if (failed) "Something went wrong while reading this phone’s texts. " else "") +
-                "Finotra will still read texts from MTN MoMo, Telecel Cash, GCB Bank and CalBank. For any " +
+            (if (failed) "Something went wrong while reading this phone’s SMS. " else "") +
+                "Finotra will still read SMS from MTN MoMo, Telecel Cash, GCB Bank and CalBank. For any " +
                 "other account, scan again later from Settings.",
             Modifier.arrives(clock, 2),
         )
@@ -202,16 +202,12 @@ private fun FoundRow(
     }
 }
 
-/** "SIM 1 · 86 money texts", with its own name first once he has given it another: "MTN MoMo · SIM 1 · …". */
+/** "SIM 1 · 86 money SMS", with its own name first once he has given it another: "MTN MoMo · SIM 1 · …". */
 private fun about(found: Found, name: String): String {
     val own = FindFlow.name(found, typed = null, said = null)
     val sim = found.line?.simName?.let { "$it · " }.orEmpty()
-    val texts = when (found.possible) {
-        0 -> "No money texts yet"
-        1 -> "1 money text"
-        else -> "${grouped(found.possible)} money texts"
-    }
-    return (if (name != own) "$own · " else "") + sim + texts
+    val sms = if (found.possible == 0) "No money SMS yet" else "${grouped(found.possible)} money SMS"
+    return (if (name != own) "$own · " else "") + sim + sms
 }
 
 @Composable

@@ -75,18 +75,18 @@ fun FindAccountsScreen(
                 Step.SCANNING -> scanning(state.progress, animated, onStop = { vm.toIntro() })
                 Step.RESULTS -> results(state, vm::tick, onIdentify = { identifying = it }, onSave = { vm.save() })
                 Step.MANUAL -> item { ManualForm(state, onSave = vm::saveByHand) }
-                Step.SAVING -> item { Working("Reading the texts", "This takes a few seconds the first time.") }
+                Step.SAVING -> item { Working("Reading the SMS", "This takes a few seconds the first time.") }
                 Step.DONE -> done(state.done ?: FindFlow.Done(emptyList()), onDone = finish)
                 Step.NOTHING -> message(
                     "No accounts found",
-                    "Nothing on this phone looks like a money text yet. Finotra can only see texts that are " +
-                        "still in the inbox. When a bank or wallet texts you, scan again.",
+                    "Nothing on this phone looks like a money SMS yet. Finotra can only see SMS that are " +
+                        "still in the inbox. When a bank or wallet sends you an SMS, scan again.",
                     primary = "Done", onPrimary = finish,
                     quiet = "Add one by hand", onQuiet = { vm.scan(byHand = true) },
                 )
                 Step.NOTHING_NEW -> message(
                     "Nothing new",
-                    "Every sender with money texts was already in your list. To switch one on or off, " +
+                    "Every sender with money SMS was already in your list. To switch one on or off, " +
                         "open Settings, then Your accounts.",
                     primary = "Done", onPrimary = finish,
                     quiet = "Add one by hand", onQuiet = { vm.scan(byHand = true) },

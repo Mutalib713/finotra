@@ -118,7 +118,7 @@ data class ReportPdfContent(
                 // PLAN W2-6: never pass a part for the whole.
                 s.left?.missing?.takeIf { it.isNotEmpty() }?.let { missing ->
                     add(
-                        "No balance in the texts for " +
+                        "No balance in the SMS for " +
                             missing.joinToString(", ") { Accounts.label(it.choice) } +
                             ", so the balance at the end leaves it out.",
                     )

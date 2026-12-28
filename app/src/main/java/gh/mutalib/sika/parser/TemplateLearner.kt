@@ -68,7 +68,7 @@ object TemplateLearner {
     const val DIGITS = "⟦#⟧"
 
     fun learn(body: String, c: Correction): Learned {
-        if ('⟦' in body || '⟧' in body) return Learned.Refused("This text uses characters Finotra keeps for itself.")
+        if ('⟦' in body || '⟧' in body) return Learned.Refused("This SMS uses characters Finotra keeps for itself.")
         if (c.amount <= 0L) return Learned.Refused("The amount must be more than zero.")
         // Every cedi figure the reader sees, plus any bare two-decimal number it could not label
         // ("Avail 77.59"): he has just told Sika what that number is.
@@ -93,12 +93,12 @@ object TemplateLearner {
         val slots = mutableMapOf<Int, String>()
         // A figure labelled as the balance is the last place the amount is looked for.
         val amountAt = find(c.amount, signed = false, AutoReader.Kind.AMOUNT_HINT, AutoReader.Kind.PLAIN)
-            ?: return Learned.Refused("${c.amount.asCedis()} isn't written in this text, so Finotra can't learn where the amount is.")
+            ?: return Learned.Refused("${c.amount.asCedis()} isn't written in this SMS, so Finotra can't learn where the amount is.")
         used += amountAt; slots[amountAt] = AMOUNT
 
         if (c.balanceAfter != null) {
             val at = find(c.balanceAfter, signed = true, AutoReader.Kind.BALANCE)
-                ?: return Learned.Refused("${c.balanceAfter.asCedis()} isn't written in this text as the balance.")
+                ?: return Learned.Refused("${c.balanceAfter.asCedis()} isn't written in this SMS as the balance.")
             used += at; slots[at] = BALANCE
         }
 
@@ -139,11 +139,11 @@ object TemplateLearner {
 
         // ⚠ It must read the very text it was learned from exactly as he said, or it is wrong.
         val back = read(spec, body)
-            ?: return Learned.Refused("Finotra couldn't turn this text into a rule it can read back.")
+            ?: return Learned.Refused("Finotra couldn't turn this SMS into a rule it can read back.")
         val matches = back.amount == c.amount && back.direction == c.direction &&
             back.balanceAfter == c.balanceAfter && back.fee == c.fee && back.tax == c.tax &&
             (c.counterparty.isNullOrBlank() || back.counterparty.equals(c.counterparty.trim().replace(SPACES, " "), ignoreCase = true))
-        return if (matches) Learned.Ok(spec) else Learned.Refused("Finotra couldn't make a rule that reads this text the way you said.")
+        return if (matches) Learned.Ok(spec) else Learned.Refused("Finotra couldn't make a rule that reads this SMS the way you said.")
     }
 
     /**

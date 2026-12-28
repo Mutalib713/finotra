@@ -24,9 +24,8 @@ internal object BankParser {
 
     fun parseGcb(raw: String): ParseResult {
         if (GCB_PREPAID.containsMatchIn(raw)) {
-            return ParseResult.NotATransaction(
-                "GCB prepaid VISA card text — not tracked (PROFILE § 6, Rule 8).",
-            )
+            // PROFILE § 6, Rule 8: these cards are out of scope.
+            return ParseResult.NotATransaction("GCB prepaid VISA card SMS — not tracked.")
         }
         val m = GCB_ALERT.find(raw) ?: return unmatched(raw, listOf(BANK_BALANCE_SIGN))
 

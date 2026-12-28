@@ -131,7 +131,7 @@ internal fun NothingHereYet() {
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Every money text Finotra reads becomes a row on this screen. None have been read " +
+            "Every money SMS Finotra reads becomes a row on this screen. None have been read " +
                 "yet, so there is nothing to show — this is not a filter hiding them.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,

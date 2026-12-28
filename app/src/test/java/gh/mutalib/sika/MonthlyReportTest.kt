@@ -102,7 +102,7 @@ class MonthlyReportTest {
     @Test
     fun `the title names the month and both directions`() {
         assertEquals(
-            "August: GHS 640.00 out, GHS 500.00 in",
+            "August: GHS 640.00 spent, GHS 500.00 received",
             MonthlyReport.title(summary()),
         )
     }

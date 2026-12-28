@@ -199,7 +199,7 @@ object SmsInbox {
     } catch (e: SecurityException) {
         throw e // no SMS access: asking again would only hide it
     } catch (e: RuntimeException) {
-        Log.w(TAG, "inbox: this phone keeps no SIM with its texts", e)
+        Log.w(TAG, "inbox: this phone keeps no SIM with its SMS", e)
         resolver.query(Telephony.Sms.Inbox.CONTENT_URI, columns, where, args, order)
     }
 

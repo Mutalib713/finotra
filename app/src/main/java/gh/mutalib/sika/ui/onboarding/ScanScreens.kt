@@ -24,7 +24,7 @@ import gh.mutalib.sika.ui.theme.Accent
 /**
  * Says what Android is about to ask, and what Sika does with the answer, before Android asks it.
  *
- * ⚠ **"Android asks about all texts" is the honest line, and it stays.** Android has no permission
+ * ⚠ **"Android asks about all SMS" is the honest line, and it stays.** Android has no permission
  * for "only the money ones", so its question sounds much wider than what Sika does with it.
  *
  * @param granted he said yes earlier (or came back a step): the button then goes straight to the
@@ -49,12 +49,12 @@ internal fun FindScreen(
         LookingLens(Modifier.arrives(clock, 0))
         Spacer(Modifier.height(16.dp))
         Headline("Let’s find your accounts.", Modifier.arrives(clock, 1))
-        Sub("Finotra looks through your texts for the mobile money services and banks you use.", Modifier.arrives(clock, 2))
+        Sub("Finotra looks through your SMS for the mobile money services and banks you use.", Modifier.arrives(clock, 2))
         Spacer(Modifier.height(18.dp))
         SetupCard(Modifier.arrives(clock, 3)) {
             listOf(
                 Triple(R.drawable.ic_phone, "Stays on this phone", "Your messages are read here. They are never uploaded."),
-                Triple(R.drawable.ic_message, "Android asks about all texts", "Its permission covers every text. Finotra keeps only the money ones."),
+                Triple(R.drawable.ic_message, "Android asks about all SMS", "Its permission covers every SMS. Finotra keeps only the money ones."),
                 Triple(R.drawable.ic_sliders, "Your control", "You choose which accounts Finotra tracks."),
             ).forEachIndexed { i, (icon, title, detail) ->
                 if (i > 0) RowDivider()
@@ -96,12 +96,12 @@ internal fun ScanningScreen(progress: Progress, onStop: () -> Unit) {
         ScanningLens(Modifier.arrives(clock, 0))
         Spacer(Modifier.height(16.dp))
         Headline("Finding your accounts", Modifier.arrives(clock, 1))
-        Sub("Finotra is looking for money texts and who sent them. This stays on your phone.", Modifier.arrives(clock, 2))
+        Sub("Finotra is looking for money SMS and who sent them. This stays on your phone.", Modifier.arrives(clock, 2))
         Meter(full, Modifier.arrives(clock, 3).padding(top = 26.dp, bottom = 14.dp))
         SetupCard(Modifier.arrives(clock, 4)) {
-            CountingLine("Texts checked", counts.checked)
+            CountingLine("SMS checked", counts.checked)
             RowDivider()
-            CountingLine("Money texts", counts.money)
+            CountingLine("Money SMS", counts.money)
             RowDivider()
             CountingLine("Accounts found", counts.accounts)
         }

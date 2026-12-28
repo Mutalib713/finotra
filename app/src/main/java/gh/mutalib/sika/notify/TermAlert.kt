@@ -144,7 +144,7 @@ object TermAlert {
         val total = spent.asCedis()
         return when (due.kind) {
             Kind.ENDED -> "You spent $total over it. Tap to look back at the whole semester."
-            Kind.ENDING_SOON -> "$total so far. Tap to see where it went."
+            Kind.ENDING_SOON -> "$total so far. Tap to see how you spent it."
         }
     }
 

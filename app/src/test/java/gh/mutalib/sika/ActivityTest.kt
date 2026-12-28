@@ -165,7 +165,7 @@ class ActivityTest {
         assertEquals("Guessed — not checked", RowFacts.checked(guessed))
         assertEquals("Doesn't add up against the balance before it", RowFacts.checked(gap))
         assertEquals("Not counted: the balance didn't change", RowFacts.checked(unmoved))
-        assertEquals("Not checked: this text has no balance", RowFacts.checked(paid))
+        assertEquals("Not checked: this SMS has no balance", RowFacts.checked(paid))
         assertEquals("Not checked yet: nothing before it to compare with", RowFacts.checked(paid.copy(balanceAfter = 100)))
     }
 

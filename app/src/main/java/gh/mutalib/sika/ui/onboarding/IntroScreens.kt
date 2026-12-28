@@ -119,7 +119,7 @@ internal fun FeaturesScreen(onNext: () -> Unit) {
 private class Feature(val icon: Int, val title: String, val detail: String, val gesture: GraphicsLayerScope.(Float) -> Unit)
 
 private val FEATURES = listOf(
-    Feature(R.drawable.ic_swap, "Automatic tracking", "Payments written down from your texts.") {
+    Feature(R.drawable.ic_swap, "Automatic tracking", "Payments written down from your SMS.") {
         translationX = through(it, 0f, -5f, 5f, 0f).dp.toPx()
     },
     Feature(R.drawable.ic_wallet, "All your accounts", "Mobile money and banks, together.") {

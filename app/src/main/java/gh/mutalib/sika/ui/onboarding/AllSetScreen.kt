@@ -50,7 +50,7 @@ internal fun AllSetScreen(
     val leave = { to: AfterSetup -> if (notificationsNeeded(smsOff, notificationsOn)) held = true else onFinished(to) }
     OnboardingFrame(
         OnboardingStep.ALL_SET,
-        primary = if (reading) "Reading your texts…" else "Go to my dashboard",
+        primary = if (reading) "Reading your SMS…" else "Go to my dashboard",
         onPrimary = { leave(AfterSetup.HOME) },
         ready = !reading, arrow = !reading,
     ) {
@@ -58,7 +58,7 @@ internal fun AllSetScreen(
         Spacer(Modifier.height(18.dp))
         Headline("You’re all set!", Modifier.arrives(clock, 1))
         when {
-            smsOff -> Sub("Finotra can’t see your texts, so for now it tracks what you type. You can turn on SMS access in Settings.", Modifier.arrives(clock, 2))
+            smsOff -> Sub("Finotra can’t see your SMS, so for now it tracks what you type. You can turn on SMS access in Settings.", Modifier.arrives(clock, 2))
             scan == FindFlow.Step.FAILED ->
                 Sub("Something went wrong while adding your accounts. Look at them in Settings, under Your accounts.", Modifier.arrives(clock, 2))
             else -> Counts(reading, connected, imported)

@@ -37,11 +37,11 @@ import gh.mutalib.sika.ui.theme.TextPrimary
 @Composable
 private fun WhatItLooksAt() {
     PointRow(R.drawable.ic_shield, "It stays on this phone", "Finotra has no internet access, so nothing it sees can leave.")
-    PointRow(R.drawable.ic_people, "Texts from people are never opened", "Anything sent from a phone number is skipped.")
+    PointRow(R.drawable.ic_people, "SMS from people are never opened", "Anything sent from a phone number is skipped.")
     PointRow(
         R.drawable.ic_search,
         "Other senders are counted",
-        "Finotra looks for amounts of money in their texts, then keeps only the count.",
+        "Finotra looks for amounts of money in their SMS, then keeps only the count.",
     )
     PointRow(R.drawable.ic_lock, "Nothing is saved until you say so", "You see the list first.")
 }
@@ -62,7 +62,7 @@ private fun PointRow(icon: Int, title: String, detail: String) {
 internal fun LazyListScope.intro(onScan: () -> Unit, onByHand: () -> Unit) {
     item {
         Text(
-            "Finotra looks through this phone's texts for banks, wallets and payment apps, and you choose " +
+            "Finotra looks through this phone's SMS for banks, wallets and payment apps, and you choose " +
                 "which ones it reads.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
@@ -70,7 +70,7 @@ internal fun LazyListScope.intro(onScan: () -> Unit, onByHand: () -> Unit) {
         Spacer(Modifier.height(14.dp))
         WhatItLooksAt()
         Spacer(Modifier.height(22.dp))
-        PrimaryButton("Scan my texts", onClick = onScan)
+        PrimaryButton("Scan my SMS", onClick = onScan)
         Spacer(Modifier.height(4.dp))
         QuietButton("Add one by hand", onByHand)
     }
@@ -85,7 +85,7 @@ internal fun NoAccess(onAllowed: () -> Unit) {
         if (r.isNotEmpty() && r.values.all { it }) onAllowed()
     }
     Spacer(Modifier.height(46.dp))
-    Text("Finotra can't see your texts", style = MaterialTheme.typography.headlineSmall, color = TextPrimary)
+    Text("Finotra can't see your SMS", style = MaterialTheme.typography.headlineSmall, color = TextPrimary)
     Spacer(Modifier.height(8.dp))
     Text(
         "The scan needs SMS access. If nothing appears when you tap the button, turn it on in Android's settings.",

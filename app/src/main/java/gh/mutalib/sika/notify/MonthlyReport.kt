@@ -131,14 +131,14 @@ object MonthlyReport {
     }
 
     /**
-     * The notification's title: the month, what left, what arrived.
+     * The notification's title: the month, what was spent, what was received.
      *
      * @param summary the month being reported on — **the one that just ended**, not the one
      * the alarm fires in.
      */
     fun title(summary: PeriodSummary): String {
         val month = MONTH.format(summary.period.start)
-        return "$month: ${summary.moneyOut.asCedis()} out, ${summary.moneyIn.asCedis()} in"
+        return "$month: ${summary.moneyOut.asCedis()} spent, ${summary.moneyIn.asCedis()} received"
     }
 
     /**

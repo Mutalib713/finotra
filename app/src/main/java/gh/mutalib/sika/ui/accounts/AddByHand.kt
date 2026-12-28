@@ -60,7 +60,7 @@ internal fun ManualForm(state: FindState, onSave: (Found, Kind, String) -> Unit)
 
     if (candidates.isEmpty()) {
         Text(
-            "There is no other sender on this phone to add. An account needs at least one text from its " +
+            "There is no other sender on this phone to add. An account needs at least one SMS from its " +
                 "bank or wallet first.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
@@ -80,7 +80,7 @@ internal fun ManualForm(state: FindState, onSave: (Found, Kind, String) -> Unit)
     Spacer(Modifier.height(7.dp))
     TextField(digits, "3 or 4 digits of the account number", KeyboardType.Number) { typed -> digits = typed.filter { it.isDigit() }.take(4) }
     Spacer(Modifier.height(16.dp))
-    Text("WHO SENDS ITS TEXTS?", style = LabelStyle, color = TextMuted)
+    Text("WHO SENDS ITS SMS?", style = LabelStyle, color = TextMuted)
     Spacer(Modifier.height(7.dp))
     if (candidates.size > SHORT_LIST) {
         TextField(filter, "Search senders", KeyboardType.Text) { filter = it }
@@ -122,7 +122,7 @@ internal fun ManualForm(state: FindState, onSave: (Found, Kind, String) -> Unit)
     if (sender != null && sender.possible == 0) {
         Spacer(Modifier.height(10.dp))
         Text(
-            "None of its texts look like money, so Finotra may find nothing to read.",
+            "None of its SMS look like money, so Finotra may find nothing to read.",
             style = MaterialTheme.typography.bodySmall,
             color = Warn,
         )
@@ -134,7 +134,7 @@ internal fun ManualForm(state: FindState, onSave: (Found, Kind, String) -> Unit)
         if (k != null && sender != null) onSave(sender, k, FindFlow.manualName(name, digits))
     }
     Footnote(
-        "Finotra reads its texts by itself from then on. An account that sends no texts can't be added yet: " +
+        "Finotra reads its SMS by itself from then on. An account that sends no SMS can't be added yet: " +
             "only Physical cash is kept by hand.",
     )
 }

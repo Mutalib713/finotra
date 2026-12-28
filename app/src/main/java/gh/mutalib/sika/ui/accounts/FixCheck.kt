@@ -47,9 +47,9 @@ internal fun Check(
     val sender = Accounts.name(AccountChoice.of(row))
     Text(
         when {
-            p.outOf <= 1 -> "This is the only text Finotra has from $sender so far."
-            p.reads == p.outOf -> "Reads all ${p.outOf} texts from $sender"
-            else -> "Reads ${p.reads} of ${p.outOf} texts from $sender"
+            p.outOf <= 1 -> "This is the only SMS Finotra has from $sender so far."
+            p.reads == p.outOf -> "Reads all ${p.outOf} SMS from $sender"
+            else -> "Reads ${p.reads} of ${p.outOf} SMS from $sender"
         },
         style = MaterialTheme.typography.headlineSmall,
         color = TextPrimary,
@@ -63,8 +63,8 @@ internal fun Check(
             else -> "${p.changes} transactions change."
         } + when (p.newlyRead) {
             0 -> ""
-            1 -> if (p.changes == 1) " It is a text Finotra couldn't read before." else " 1 of them is a text Finotra couldn't read before."
-            else -> " ${p.newlyRead} of them are texts Finotra couldn't read before."
+            1 -> if (p.changes == 1) " It is an SMS Finotra couldn't read before." else " 1 of them is an SMS Finotra couldn't read before."
+            else -> " ${p.newlyRead} of them are SMS Finotra couldn't read before."
         },
         style = MaterialTheme.typography.bodyMedium,
         color = TextMuted,
@@ -80,8 +80,8 @@ internal fun Check(
     }
     // A name or fee he typed that the text never writes is the same on every text this rule reads.
     listOfNotNull(
-        checked.spec.fixedWho?.takeIf { it.isNotBlank() }?.let { "\"$it\" isn't written in this text, so Finotra will put that name on every text this rule reads." },
-        checked.spec.fixedFee?.takeIf { it > 0L }?.let { "The text doesn't write a fee, so Finotra will put ${it.asCedis()} on every text this rule reads." },
+        checked.spec.fixedWho?.takeIf { it.isNotBlank() }?.let { "\"$it\" isn't written in this SMS, so Finotra will put that name on every SMS this rule reads." },
+        checked.spec.fixedFee?.takeIf { it > 0L }?.let { "The SMS doesn't write a fee, so Finotra will put ${it.asCedis()} on every SMS this rule reads." },
     ).forEach {
         Spacer(Modifier.height(9.dp))
         Text(it, style = MaterialTheme.typography.bodyMedium, color = Warn)
@@ -95,7 +95,7 @@ internal fun Check(
             }
         }
     }
-    Footnote("Finotra uses this for texts from $sender only. You can switch it off in Settings, under Reading rules.")
+    Footnote("Finotra uses this for SMS from $sender only. You can switch it off in Settings, under Reading rules.")
     Spacer(Modifier.height(18.dp))
     SaveButton(
         ready = !saving,

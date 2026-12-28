@@ -60,7 +60,7 @@ fun IdentifySheet(
         }
         Spacer(Modifier.height(18.dp))
         if (askKind) {
-            Text("WHAT SENDS THESE TEXTS?", style = LabelStyle, color = TextMuted)
+            Text("WHAT SENDS THESE SMS?", style = LabelStyle, color = TextMuted)
             Spacer(Modifier.height(9.dp))
             KindChips(kind) { kind = it }
             Spacer(Modifier.height(16.dp))
