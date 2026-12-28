@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: The square behind the question mark of a payment with no category.
+     Sika's own warn colour, made see-through. No new colour. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.18" android:color="@color/widget_warn" />
+</selector>

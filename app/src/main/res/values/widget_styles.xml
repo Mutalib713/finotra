@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLAN W3: how text looks on the home-screen cards, named once so the four cards can't drift apart.
+
+  The fonts are the PHONE's own (sans-serif, sans-serif-medium), not Sika's IBM Plex Sans. Seen on
+  the emulator (Android 14), 2026-12-15: with Sika's font file named here the launcher drew Roboto
+  anyway, at regular weight. Naming the system font's weights at least keeps the figures heavier.
+-->
+<resources>
+    <style name="WidgetText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_text_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- A name or an amount. tnum: every digit the same width, so amounts line up. -->
+    <style name="WidgetText.Strong">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textColor">@color/widget_text</item>
+        <item name="android:textSize">13.5sp</item>
+    </style>
+
+    <!-- The month's total. Each card sets its own size. -->
+    <style name="WidgetText.Total" parent="WidgetText.Strong">
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:text">@string/widget_spent_default</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <!-- "SPENT IN DECEMBER". -->
+    <style name="WidgetText.Heading">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:text">@string/widget_heading_default</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="WidgetTile">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:background">@drawable/widget_tile</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:tint">@color/widget_accent</item>
+    </style>
+</resources>

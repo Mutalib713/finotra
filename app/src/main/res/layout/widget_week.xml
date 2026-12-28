@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLAN W3: "Last 7 days": the month's total and the newest payment on the left, one bar for each of
+  the last seven days on the right. WeekWidget replaces the seven even bars with the real ones.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:id="@+id/widget_days"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="10dp"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <include layout="@layout/widget_week_day" />
+        <include layout="@layout/widget_week_day" />
+        <include layout="@layout/widget_week_day" />
+        <include layout="@layout/widget_week_day" />
+        <include layout="@layout/widget_week_day" />
+        <include layout="@layout/widget_week_day" />
+        <include layout="@layout/widget_week_day" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_heading"
+        style="@style/WidgetText.Heading" />
+
+    <TextView
+        android:id="@+id/widget_spent"
+        style="@style/WidgetText.Total"
+        android:layout_below="@id/widget_heading"
+        android:layout_marginTop="2dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_toStartOf="@id/widget_days"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_newest_name"
+            style="@style/WidgetText.Strong" />
+
+        <TextView
+            android:id="@+id/widget_newest_amount"
+            style="@style/WidgetText.Strong" />
+
+        <TextView
+            android:id="@+id/widget_newest_detail"
+            style="@style/WidgetText" />
+    </LinearLayout>
+</RelativeLayout>

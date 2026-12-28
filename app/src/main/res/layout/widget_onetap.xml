@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLAN W3: "One-tap category": the newest payment with no category, and buttons that file it
+  without opening Sika. OneTapWidget puts the buttons in: three categories and More to ask, or
+  Undo and Next once it is answered.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_heading"
+            style="@style/WidgetText.Heading"
+            android:layout_width="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/widget_spent"
+            style="@style/WidgetText.Strong"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- The question, in the middle of whatever height is left. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_ask_name"
+                style="@style/WidgetText.Strong"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/widget_newest_default"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/widget_ask_amount"
+                style="@style/WidgetText.Strong"
+                android:layout_marginStart="8dp"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_ask_detail"
+            style="@style/WidgetText"
+            android:layout_width="match_parent"
+            android:maxLines="2"
+            android:text="@string/widget_ask_default" />
+    </LinearLayout>
+
+    <!-- The minus margins cancel the gap each button keeps, so the outer edges line up with the text. -->
+    <LinearLayout
+        android:id="@+id/widget_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-4dp"
+        android:layout_marginEnd="-4dp"
+        android:orientation="horizontal">
+
+        <include layout="@layout/widget_onetap_button" />
+        <include layout="@layout/widget_onetap_button" />
+        <include layout="@layout/widget_onetap_button" />
+        <include layout="@layout/widget_onetap_button" />
+    </LinearLayout>
+</LinearLayout>

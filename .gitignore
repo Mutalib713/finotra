@@ -1,6 +1,59 @@
-# The app is attached to a release, never committed here. Signing keys never go in Git.
+# Android / Gradle
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+build/
+release/
 *.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+proguard/
+
+# Signing — never commit keys
 *.jks
 *.keystore
 keystore.properties
 .env
+
+# Real transaction data — never commit
+*.csv
+/samples/real/
+sika-export-*.csv
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and assistants
+*.swp
+*~
+.vscode/
+.claude/
+.cursor/
+
+# Design exploration sketches — not part of the app
+/design-scratch/
+
+# Python bytecode from tools/
+__pycache__/
+*.pyc
+
+# Emulator logs from test runs.
+*.log

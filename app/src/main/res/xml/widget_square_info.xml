@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: the "Small square" card. The hourly update and home_screen only: see widget_sika_info.xml. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_square_description"
+    android:initialLayout="@layout/widget_square"
+    android:minWidth="130dp"
+    android:minHeight="150dp"
+    android:minResizeWidth="130dp"
+    android:minResizeHeight="150dp"
+    android:previewLayout="@layout/widget_square"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="3600000"
+    android:widgetCategory="home_screen" />

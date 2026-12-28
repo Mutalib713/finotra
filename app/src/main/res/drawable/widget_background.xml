@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLAN W1: the widget's card. The Surface colour of Sika's own cards (widget_surface), with the
+  corner radius Android 12+ gives every widget, so it sits on the home screen like the others.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_surface" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

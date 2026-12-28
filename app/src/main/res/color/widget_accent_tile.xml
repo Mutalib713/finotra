@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: The square behind an icon, and the one-tap buttons.
+     Sika's own accent colour, made see-through. No new colour. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.15" android:color="@color/widget_accent" />
+</selector>

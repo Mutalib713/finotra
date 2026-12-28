@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only the window background needs to exist as an Android resource. Everything
+         else is a Compose token in ui/theme/Color.kt. Keep this in step with `Bg` there.
+
+         This is the LIGHT ground; values-night/colors.xml holds the dark one. -->
+    <color name="bg">#FFF7F8FA</color>
+
+    <!-- PLAN W1: the home-screen widget. The launcher draws it from XML, so it cannot read the
+         Compose palette; each of these is an EXACT copy of a SikaLight value in
+         ui/theme/Color.kt (no new colour). Change one there, change it here too.
+         The dark copies are in values-night/colors.xml. -->
+    <color name="widget_surface">#FFFFFFFF</color>      <!-- SikaLight.surface -->
+    <color name="widget_text">#FF141821</color>         <!-- SikaLight.text -->
+    <color name="widget_text_muted">#FF5A6373</color>   <!-- SikaLight.textMuted -->
+    <color name="widget_warn">#FFBC8D17</color>         <!-- SikaLight.warn -->
+    <color name="widget_accent">#FF4B7E88</color>       <!-- SikaLight.accent -->
+    <color name="widget_border">#FFDDE2EA</color>       <!-- SikaLight.border -->
+    <!-- True where `bg` is the light one, so the bar icons over it are drawn dark. -->
+    <bool name="light_ground">true</bool>
+</resources>

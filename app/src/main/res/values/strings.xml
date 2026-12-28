@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Finotra</string>
+
+    <!-- PLAN W1: the home-screen widget. The defaults show only in the widget picker's
+         preview and for the moment before Sika fills the card in, so they carry no figure. -->
+    <string name="widget_description">This month\'s spending across your accounts, your newest payment, and the limit you\'re closest to.</string>
+    <string name="widget_heading_default">SPENT THIS MONTH</string>
+    <string name="widget_spent_default">GHS</string>
+
+    <!-- PLAN W3: the names in the widget picker, and what each card shows. -->
+    <string name="widget_sika_name">This month</string>
+    <string name="widget_week_name">Last 7 days</string>
+    <string name="widget_onetap_name">One-tap category</string>
+    <string name="widget_square_name">Small square</string>
+    <string name="widget_week_description">This month\'s spending, your newest payment, and a bar for each of the last seven days.</string>
+    <string name="widget_onetap_description">Asks what your newest payment was for. Tap a category to file it without opening Finotra.</string>
+    <string name="widget_square_description">This month\'s spending, and a ring for the limit you\'re closest to.</string>
+    <string name="widget_caption_default">Spent this month</string>
+    <string name="widget_newest_default">Newest payment</string>
+    <string name="widget_limit_default">Closest limit</string>
+    <string name="widget_ask_default">What was it for?</string>
+</resources>

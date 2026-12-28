@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The dark ground. Matches `SikaDark.bg` in ui/theme/Color.kt — if one changes, change
+         both, or a cold start flashes the old colour before Compose draws. -->
+    <color name="bg">#FF101422</color>
+
+    <!-- PLAN W1: the widget in the phone's dark mode. EXACT copies of SikaDark values in
+         ui/theme/Color.kt, his pinned palette. See values/colors.xml. -->
+    <color name="widget_surface">#FF272B3B</color>      <!-- SikaDark.surface -->
+    <color name="widget_text">#FFFFFFFF</color>         <!-- SikaDark.text -->
+    <color name="widget_text_muted">#FFB4BCCB</color>   <!-- SikaDark.textMuted -->
+    <color name="widget_warn">#FFFFC857</color>         <!-- SikaDark.warn -->
+    <color name="widget_accent">#FFA8DCE7</color>       <!-- SikaDark.accent -->
+    <color name="widget_border">#FF333849</color>       <!-- SikaDark.border -->
+    <bool name="light_ground">false</bool>
+</resources>

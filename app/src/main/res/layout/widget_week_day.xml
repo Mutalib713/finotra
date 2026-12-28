@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: one day of "Last 7 days": its bar, and its letter under it.
+     Two views on purpose: each day sets its own bar height, which a TextView's icon can't have. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="22dp"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    tools:ignore="UseCompoundDrawables">
+
+    <ImageView
+        android:id="@+id/widget_day_bar"
+        android:layout_width="15dp"
+        android:layout_height="24dp"
+        android:background="@drawable/widget_day"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/widget_day_letter"
+        style="@style/WidgetText"
+        android:layout_marginTop="4dp"
+        android:textSize="11sp" />
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: one button of "One-tap category": an icon over a word, in a soft box. 58dp high, over
+     Android's 48dp minimum for something a thumb has to hit. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_button"
+    style="@style/WidgetText.Strong"
+    android:layout_width="0dp"
+    android:layout_height="58dp"
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="4dp"
+    android:layout_weight="1"
+    android:background="@drawable/widget_button"
+    android:drawablePadding="1dp"
+    android:drawableTint="@color/widget_accent"
+    android:drawableTop="@drawable/ic_tag"
+    android:gravity="center_horizontal"
+    android:paddingTop="8dp"
+    android:textSize="12sp" />

@@ -1,76 +1,168 @@
-<img src="images/logo.svg" width="96" alt="Finotra logo: a wallet with three bars on it">
+<img src="docs/logo.svg" width="96" alt="The Finotra logo: a wallet with a small bar chart on it">
 
 # Finotra
 
-**Where did the money go?** Finotra reads the money texts already on your Android phone and turns them into a
-clear record of what came in, what went out, and what it was for.
+**Your phone already knows where your money went. Finotra reads it back to you.**
 
-### [⬇ Download Finotra for Android](https://github.com/Mutalib713/finotra/releases/latest/download/Finotra.apk)
+Every time you pay someone with mobile money, or your bank takes something out, you get a text. After a few
+weeks there are hundreds of them, and nobody is going to sit down and add them up. Finotra does that part. It
+reads the money texts on your Android phone and turns them into one clear record: what came in, what went out,
+what it was for, and what you have left.
 
-Free. No account. No internet permission, so your money records can't leave your phone.
+I made it because I was spending a lot and couldn't say on what.
 
-It reads **MTN MoMo, Telecel Cash, GCB Bank and CalBank**. You can also tick any other sender that texts you about money,
-and Finotra will try to work its messages out.
+### [Download Finotra for Android](https://github.com/Mutalib713/finotra/releases/latest/download/Finotra.apk)
 
-## What you need
+It's free. There's no account to make, and it has no internet permission, so your records stay on your phone unless
+you share them yourself.
 
-- An Android phone with **Android 12 or newer**. It doesn't work on iPhone.
-- Money texts on that phone. Finotra builds your history from the ones you already have.
+<img src="docs/screenshots/home.png" width="250" alt="Home: total spent this month, what is left, and a card for each account"> <img src="docs/screenshots/report.png" width="250" alt="The report for one month, week by week"> <img src="docs/screenshots/where-it-went.png" width="250" alt="A ring chart of what the money was spent on">
 
-## How to install it
+*The names and amounts in these pictures are made up.*
 
-Finotra isn't on the Play Store, so there are a few extra steps.
+## How it works
 
-1. **On your phone**, tap the download link above. If your browser warns you about this type of file, choose to keep it.
-2. **Open the file.** Android asks if your browser may install apps. Allow it. You can switch this back off afterwards.
-3. **Read Google's warning.** Play Protect, Android's safety scanner, may warn you. Finotra asks to read texts and doesn't come
-   from the Play Store, and scam apps often do the same, so the warning is reasonable. Only continue if you trust where you got it.
-4. **Open Finotra** and follow the setup. It explains what it reads before it asks, and you pick which wallets and banks to include.
+When you open Finotra for the first time, it looks through your texts and shows you which wallets and banks it
+found. You tick the ones you want. Your history fills in straight away, because the texts were already there.
 
-**If Play Protect blocks it with no way to continue,** Finotra can't be installed on that phone for now. Please don't switch
-Play Protect off for it: that scanner protects you from real scam apps.
+After that you mostly leave it alone. When a payment text arrives, Finotra writes it down. If it doesn't know
+what the payment was for, it asks you there and then, while you still remember:
 
-**If SMS access is greyed out,** open your phone's Settings → Apps → Finotra, tap the three dots at the top right, choose
-**Allow restricted settings**, and try again.
+<img src="docs/screenshots/ask.png" width="380" alt="A notification: GHS 9.00 to CORNER CAFE. What was it for? Food, Transport, Data"> <img src="docs/screenshots/always.png" width="380" alt="The next question: just this one, or always CORNER CAFE?">
 
-## What it does
+Say **Always** and it won't ask about that shop again.
 
-- **Shows your month:** what you spent, what came in and what is left, for one wallet or all of them.
-- **Asks what a payment was for** while you still remember, and learns the shops you tell it to always remember.
-- **Checks the sums.** If your balance dropped and no text explains it, Finotra tells you.
-- **Helps you plan:** monthly limits, savings goals, who owes whom, and cash you type in yourself.
-- **Makes reports** by week, month or any dates, as a PDF or a spreadsheet file.
-- **Home-screen cards** for this month and this week.
+## What it reads
 
-## Your privacy
+Finotra knows how these four write their texts:
 
-You are letting an app read your texts, so you should know exactly what that means.
+- MTN MoMo
+- Telecel Cash
+- GCB Bank
+- CalBank
 
-- **Android's SMS permission covers every text on the phone.** Finotra only records texts from the senders you approve. During setup it
-  looks through all your texts once, on your phone, to find which senders write about money. It keeps their names and counts, not the texts.
-  That is a promise the app keeps, not something Android enforces.
-- **Finotra has no internet permission.** Android does enforce that one: the app can't send anything over the internet by itself. You can
-  check it on your phone: Settings → Apps → Finotra → Permissions → three dots → All permissions. Internet access isn't in the list.
-- **There is no account and no cloud copy.** If you lose the phone, your payments can be rebuilt only from the texts you still have. Your categories,
-  notes, goals and cash can't, so save a backup file now and then: Settings → Export.
+If you use something else, like AT Money or another bank, tick it anyway. Finotra will work out the amount, the
+name and the balance by itself, and mark what it isn't sure about. If it gets one wrong, you correct it once and
+it learns how that sender writes.
+
+If you have two SIMs on the same network, or two accounts at the same bank, it can keep them apart. When it isn't sure,
+it asks you first.
+
+## What you can do with it
+
+- **See your month.** What you spent, what came in and what's left, for one account or all of them together.
+- **Find any payment.** Search by name, amount or ID, or filter by date and category.
+- **Catch missing money.** Most texts say what your balance is, so Finotra can check the sums. If money left and no
+  text explains it, it tells you.
+- **Set limits.** Pick an amount for food, transport or anything else, and get a warning at 80% and again at 100%.
+- **Save towards something**, and keep track of who owes you and who you owe.
+- **Add cash.** No text arrives when you pay with notes and coins, so you can type those in.
+- **Split a payment.** One trip to the shop can be part food and part airtime.
+- **Get a report** for a week, a month, a semester, a year or any dates you like, and share it as a PDF or a spreadsheet.
+- **Put it on your home screen.** There are four small cards to choose from. One lets you say what a payment was for
+  without opening the app.
+
+Moving money between your own accounts isn't counted as spending.
+
+## Installing it
+
+You need an Android phone with **Android 12 or newer**. It can't work on an iPhone, because Apple doesn't let apps
+read texts.
+
+Finotra isn't on the Play Store, so it takes a few more taps than usual:
+
+1. Open this page **on your phone** and tap the download link above.
+2. Open the file. Android will ask if your browser is allowed to install apps. Say yes. You can turn that off again
+   afterwards.
+3. Google Play Protect may warn you. That's fair: the app reads texts and comes from outside the Play Store, and
+   some scam apps do exactly that. Only carry on if you trust where you got it. The code is all here if you want to
+   check it first.
+4. Open Finotra and follow the steps.
+
+**Is the SMS switch greyed out?** Open your phone's Settings → Apps → Finotra, tap the three dots at the top right
+and choose **Allow restricted settings**. Then try again.
+
+**Did Play Protect block it completely?** Then it can't go on that phone for now. Please don't switch Play Protect
+off for it.
+
+## Your texts and your privacy
+
+You'd be letting an app read your texts, so here is exactly what that means.
+
+**Android gives an app all your texts or none of them.** There's no "money texts only" setting. Finotra records texts
+only from the senders you ticked. The only time it looks at everything is when it
+searches for your accounts. It does
+that on your phone, and keeps the sender names and how many texts there were, not the texts themselves. This is
+a promise I'm making, not something Android checks.
+
+**It can't go online.** This one Android does check. An app has to ask for internet access, and
+Finotra never asks, so Android won't let it connect. You can see for yourself in
+[the file that lists its permissions](app/src/main/AndroidManifest.xml). There are four: read texts, get new texts,
+show notifications, and start its reminders again after the phone restarts.
+
+**Nobody has a copy but you.** That also means nobody can give it back. If you lose the phone, your payments can be
+rebuilt from the texts you still have, but your categories, notes, goals, cash and debts can't. Go to
+Settings → **Export everything** now and then, and keep the file somewhere safe. It holds your full money history, so
+be careful who you send it to.
 
 ## What it can't do
 
-- It can't see cash. When you withdraw, it asks you what the money was for.
-- It can't know about a payment if no text arrives. The balance check can spot the gap, but not explain it.
-- It can misread a sender it doesn't know. It marks those readings, so check the first few.
-- It treats two SIMs with the same wallet as one account.
-- It believes the sender name on a text, so a convincing fake text could be recorded.
+- It can't see cash. When you withdraw, it asks what the money was for.
+- It can't know about a payment if no text came. It can notice that money is missing, but not where it went.
+- It can misread a sender it hasn't met before. Check the first few.
+- It believes the name on a text. If someone sends a convincing fake, it could be written down as real. Your next
+  real balance won't match, and Finotra will point that out, but it can't stop the fake from arriving.
+- It doesn't sync between phones.
 
-## How well tested is it?
-
-Earlier versions have been used daily on one phone, a Pixel 6 Pro. This version is new and hasn't been
-tried on many real phones yet. Compare its totals with your real balance before you rely on them.
+It's still young, too. Earlier versions have been in daily use on one phone, a Pixel 6 Pro, and it hasn't
+been tried on many others. Compare its totals with your real balance before you rely on them.
 
 ## Questions and problems
 
-[Open an issue](https://github.com/Mutalib713/finotra/issues). Issues are public, so **never paste a real money text, phone number or
-screenshot of your balance.** Change the names and numbers first.
+[Open an issue](https://github.com/Mutalib713/finotra/issues) and tell me what happened. Issues are public, so
+**please don't paste a real money text, a phone number or a picture of your balance.** Change the names and numbers
+first, but keep the wording the same. The wording is the part that helps.
 
-Finotra isn't made by, or connected to, MTN, Telecel, GCB Bank or CalBank. It was called Sika until December 2026.
-This page only holds the app. The source code isn't public.
+## For developers
+
+Finotra is written in Kotlin with Jetpack Compose, and keeps its records in a Room (SQLite) database on the phone.
+There is no server.
+
+```bash
+git clone https://github.com/Mutalib713/finotra.git
+cd finotra
+./gradlew assembleDebug      # build the app
+./gradlew installDebug       # build it and put it on a connected phone
+./gradlew check              # lint and the unit tests
+```
+
+You need JDK 17 or newer and the Android SDK. Opening the folder in Android Studio sorts out both. From the command line,
+tell Gradle where the SDK is in a file called `local.properties`: `sdk.dir=/path/to/Android/Sdk`. On Windows, use
+forward slashes there.
+
+`./gradlew connectedDebugAndroidTest` tests the database on a real device or an emulator. **It uninstalls Finotra when it
+finishes, and the records go with it**, so never run it on a phone you use.
+
+| Folder | What's in it |
+|---|---|
+| `parser/` | Turns one text into one transaction. Plain Kotlin, no Android. |
+| `sms/` | How texts get in: as they arrive, and by checking the inbox when the app opens. |
+| `accounts/` | Finding your accounts, and learning how a new sender writes. |
+| `ledger/` | The sums: balance checks, categories, limits, reports. |
+| `data/` | The database, its upgrades, and backup and restore. |
+| `notify/`, `widget/` | Notifications and home-screen cards. |
+| `ui/` | The screens. |
+
+They're all under `app/src/main/java/gh/mutalib/sika/`. The app was called Sika until December 2026, and the code still
+uses that name, because changing an app's ID would make Android treat it as a different app. Some comments
+mention `PROFILE.md`, `PLAN.md` or the "Sacred Rules". Those are my own working notes and aren't published.
+
+The build tools only work together at these versions: AGP 8.13.2, Kotlin 2.3.21, KSP 2.3.11, Gradle 9.4.1.
+
+## Credits
+
+The typeface is [IBM Plex Sans](licenses/IBM-Plex-Sans-OFL.txt) and the icons are from
+[Lucide](licenses/Lucide-ISC.txt). I haven't chosen a licence for Finotra's own code yet, so you're welcome to read it,
+but please ask before you reuse it.
+
+Finotra isn't made by, or connected to, MTN, Telecel, AT, GCB Bank or CalBank.

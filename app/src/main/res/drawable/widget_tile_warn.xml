@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: the same square when the payment still needs something from him. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_warn_tile" />
+    <corners android:radius="11dp" />
+</shape>

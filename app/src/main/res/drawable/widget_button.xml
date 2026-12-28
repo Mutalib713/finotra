@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAN W3: a one-tap button. The ripple is the press he sees under his thumb. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/widget_accent_bar">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widget_accent_tile" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</ripple>

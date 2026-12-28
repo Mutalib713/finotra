@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLAN W3: "Small square": the closest limit as a ring, and the month's total. With no limit set
+  the ring goes and the newest payment takes its place.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_top_name"
+                style="@style/WidgetText.Strong"
+                android:text="@string/widget_limit_default" />
+
+            <TextView
+                android:id="@+id/widget_top_detail"
+                style="@style/WidgetText"
+                android:fontFeatureSettings="tnum" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/widget_ring_box"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="6dp">
+
+            <ProgressBar
+                android:id="@+id/widget_ring"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:max="100"
+                android:progressDrawable="@drawable/widget_limit_ring" />
+
+            <TextView
+                android:id="@+id/widget_ring_percent"
+                style="@style/WidgetText.Strong"
+                android:layout_gravity="center"
+                android:textSize="13sp" />
+        </FrameLayout>
+    </LinearLayout>
+
+
+    <!-- Takes the spare height, so the ring stays at the top and the total sits at the bottom. -->
+    <TextView
+        android:id="@+id/widget_heading"
+        style="@style/WidgetText.Heading"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom" />
+
+    <TextView
+        android:id="@+id/widget_spent"
+        style="@style/WidgetText.Total"
+        android:layout_marginTop="2dp"
+        android:textSize="23sp" />
+</LinearLayout>

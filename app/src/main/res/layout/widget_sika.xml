@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLAN W3: the main home-screen card, "Icon rows": the month's total, then the newest payment and
+  the closest limit as two rows with an icon each, like the lists inside Sika.
+
+  Android draws this, not Sika, so it is made only of views a widget may use, and SikaWidget fills
+  it in. The texts here show only in the widget picker and for the moment before Sika has filled
+  the card: no figures, on purpose, so it never shows a number that isn't his.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_spent"
+            style="@style/WidgetText.Total"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textSize="29sp" />
+
+        <TextView
+            android:id="@+id/widget_month"
+            style="@style/WidgetText.Heading"
+            android:layout_marginStart="8dp"
+            android:text="" />
+    </LinearLayout>
+
+    <!-- Takes the spare height, so the total stays at the top and the rows sit at the bottom. -->
+    <TextView
+        android:id="@+id/widget_caption"
+        style="@style/WidgetText"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:text="@string/widget_caption_default" />
+
+
+    <LinearLayout
+        android:id="@+id/widget_newest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/widget_newest_icon"
+            style="@style/WidgetTile"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_wallet" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_newest_name"
+                    style="@style/WidgetText.Strong"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/widget_newest_default" />
+
+                <TextView
+                    android:id="@+id/widget_newest_amount"
+                    style="@style/WidgetText.Strong"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Two views, not one: "Needs a category" and what follows it have different colours,
+                 and a colour inside one text would be frozen at the theme it was written in. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_newest_lead"
+                    style="@style/WidgetText"
+                    android:fontFamily="sans-serif-medium"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/widget_newest_detail"
+                    style="@style/WidgetText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_limit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/widget_limit_icon"
+            style="@style/WidgetTile"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_tag" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_limit_name"
+                    style="@style/WidgetText.Strong"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/widget_limit_default" />
+
+                <TextView
+                    android:id="@+id/widget_limit_left"
+                    style="@style/WidgetText"
+                    android:layout_marginStart="8dp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/widget_limit_bar"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progressDrawable="@drawable/widget_limit_bar" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

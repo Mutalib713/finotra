@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing at all. Android's own splash must have an icon, and Sika's opening starts on an empty
+     screen (Theme.Sika.Splash says why). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <size android:width="240dp" android:height="240dp" />
+    <solid android:color="@android:color/transparent" />
+</shape>
